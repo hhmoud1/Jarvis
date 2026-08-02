@@ -1,0 +1,25 @@
+home_jarvis_assistant_86da30f9.plan.md
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# Secrets / env
+.env
+*.env.local
+
+# Local data / models
+hub/data/*.db
+hub/models/
+*.onnx
+*.gguf
+*.wav
+!satellite/**/*.wav
+
+# OS / editor
+.DS_Store
+.vscode/

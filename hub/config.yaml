@@ -1,0 +1,44 @@
+# Mac hub configuration.
+# Secrets (ANTHROPIC_API_KEY, ELEVENLABS_API_KEY, ELEVENLABS_VOICE_ID) live in
+# .env at the repo root, not here - see .env.example.
+
+# Each entry is a `wyoming-satellite` instance to connect to. Add one per
+# room. "uri" can be an mDNS hostname (wyoming-satellite advertises itself
+# via zeroconf by default) or a plain IP address.
+satellites:
+  - name: bedroom
+    uri: "tcp://jarvis-bedroom.local:10600"
+
+heartbeat_host: "0.0.0.0"
+heartbeat_port: 10750
+
+# Speech-to-text: local faster-whisper. "small" is a good default for an
+# M4 Pro; bump to "medium" if you want better accuracy and don't mind a bit
+# more latency.
+local_stt_enabled: true
+whisper_model_size: "small"
+whisper_device: "auto"
+whisper_compute_type: "default"
+
+# Local brain: Qwen3.5-9B via Ollama.
+local_llm_enabled: true
+ollama_host: "http://127.0.0.1:11434"
+ollama_model: "robit/qwen3.5-9b-r7-research:q4km"
+
+# Cloud brain: Anthropic Claude, used for anything the router flags as
+# complex (see shared/llm/router.py).
+anthropic_model: "claude-sonnet-5"
+anthropic_effort: "low"
+
+# Cloud TTS: ElevenLabs (primary voice).
+elevenlabs_model_id: "eleven_turbo_v2_5"
+
+# Local TTS fallback: Piper, used only if ElevenLabs fails or there's no
+# internet. Download a voice from https://github.com/rhasspy/piper/blob/master/VOICES.md
+# and point this at the .onnx file, e.g. hub/models/en_US-lessac-medium.onnx
+piper_model_path: "hub/models/en_GB-alan-medium.onnx"
+piper_binary: ".venv/bin/piper"
+tts_rate: 22050
+
+memory_db_path: "hub/data/conversations.db"
+memory_max_turns: 12
